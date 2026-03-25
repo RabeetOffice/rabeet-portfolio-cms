@@ -1,0 +1,469 @@
+[
+    {
+        "id": "project-001",
+        "title": "MM Noor & Sons — Brand Identity",
+        "description": "Complete brand identity design for MM Noor & Sons, including logo design, business cards, letterheads, and full corporate stationery set.",
+        "thumbnail": "assets/images/projects/thumbnails/01.png",
+        "gallery": [
+            "assets/images/projects/graphicswork/mmnoor1.jpg",
+            "assets/images/projects/graphicswork/mmnoor2.jpg",
+            "assets/images/projects/graphicswork/mmnoor3.jpg",
+            "assets/images/projects/graphicswork/mmnoor4.jpg",
+            "assets/images/projects/graphicswork/mmnoor5.jpg"
+        ],
+        "category": "design",
+        "subcategory": "branding",
+        "tech_stack": [
+            "Photoshop",
+            "Illustrator",
+            "Figma"
+        ],
+        "live_url": "",
+        "features": [
+            "Complete brand identity system",
+            "Logo design with brand guidelines",
+            "Business card and letterhead design",
+            "Corporate stationery set",
+            "Print-ready deliverables"
+        ],
+        "overview": "MM Noor & Sons required a full corporate brand identity reflecting professionalism and heritage. I designed a cohesive identity system spanning digital and print formats, ensuring consistent brand expression across all touchpoints.",
+        "display_order": 1,
+        "featured": true,
+        "created_at": "2024-01-01"
+    },
+    {
+        "id": "project-002",
+        "title": "E-Commerce Website — WooCommerce",
+        "description": "A fully custom WooCommerce store with advanced product filtering, custom checkout flow, and optimized conversion funnels.",
+        "thumbnail": "assets/images/projects/thumbnails/02.png",
+        "gallery": [
+            "assets/images/projects/full-website/02.png"
+        ],
+        "category": "web",
+        "subcategory": "ecommerce",
+        "tech_stack": [
+            "WordPress",
+            "WooCommerce",
+            "PHP",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Custom WooCommerce theme",
+            "Advanced product filtering",
+            "Custom checkout flow",
+            "Mobile-responsive design",
+            "SEO-optimized structure"
+        ],
+        "overview": "Designed and developed a high-performance e-commerce platform using WooCommerce. The store features a fully custom theme, optimized product pages, and a seamless checkout experience to maximize conversions.",
+        "display_order": 2,
+        "featured": true,
+        "created_at": "2024-02-01"
+    },
+    {
+        "id": "project-003",
+        "title": "Corporate Business Website",
+        "description": "Multi-page corporate website with custom CMS backend, service pages, team section, and integrated contact management.",
+        "thumbnail": "assets/images/projects/thumbnails/03.png",
+        "gallery": [
+            "assets/images/projects/full-website/03.png"
+        ],
+        "category": "web",
+        "subcategory": "corporate",
+        "tech_stack": [
+            "PHP",
+            "Custom CMS",
+            "HTML/CSS",
+            "JavaScript",
+            "MySQL"
+        ],
+        "live_url": "",
+        "features": [
+            "Custom PHP CMS backend",
+            "Dynamic service pages",
+            "Team member management",
+            "Contact form with email notifications",
+            "Fully responsive design"
+        ],
+        "overview": "Built a complete corporate web presence with a custom-developed CMS that allows the client to manage all content independently, reducing reliance on developers for routine updates.",
+        "display_order": 3,
+        "featured": false,
+        "created_at": "2024-02-15"
+    },
+    {
+        "id": "project-004",
+        "title": "WordPress Landing Page",
+        "description": "High-conversion landing page built on WordPress with A/B testing, lead capture forms, and analytics integration.",
+        "thumbnail": "assets/images/projects/thumbnails/04.png",
+        "gallery": [
+            "assets/images/projects/full-website/04.png"
+        ],
+        "category": "web",
+        "subcategory": "wordpress",
+        "tech_stack": [
+            "WordPress",
+            "PHP",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Conversion-optimized layout",
+            "Lead capture integration",
+            "Google Analytics setup",
+            "Mobile-first responsive design",
+            "Fast-loading performance"
+        ],
+        "overview": "Developed a focused landing page for a digital marketing campaign with multiple lead capture points, integrated analytics, and a layout engineered specifically for conversion.",
+        "display_order": 4,
+        "featured": false,
+        "created_at": "2024-03-01"
+    },
+    {
+        "id": "project-005",
+        "title": "Real Estate Portal",
+        "description": "Property listing platform with search and filter, property detail pages, inquiry forms, and an admin dashboard for agents.",
+        "thumbnail": "assets/images/projects/thumbnails/05.png",
+        "gallery": [
+            "assets/images/projects/full-website/05.png"
+        ],
+        "category": "web",
+        "subcategory": "custom-app",
+        "tech_stack": [
+            "PHP",
+            "MySQL",
+            "HTML/CSS",
+            "JavaScript",
+            "Bootstrap"
+        ],
+        "live_url": "",
+        "features": [
+            "Property search with filters",
+            "Dynamic property listing pages",
+            "Agent inquiry management",
+            "Admin dashboard",
+            "Mobile-responsive"
+        ],
+        "overview": "Built a full-featured real estate portal allowing agents to list properties, manage inquiries, and showcase listings with an advanced filter system for buyers.",
+        "display_order": 5,
+        "featured": true,
+        "created_at": "2024-03-15"
+    },
+    {
+        "id": "project-006",
+        "title": "Restaurant Website",
+        "description": "Modern restaurant website with online reservation system, menu management, and delivery integration.",
+        "thumbnail": "assets/images/projects/thumbnails/06.png",
+        "gallery": [
+            "assets/images/projects/full-website/06.png"
+        ],
+        "category": "web",
+        "subcategory": "wordpress",
+        "tech_stack": [
+            "WordPress",
+            "PHP",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Online reservation system",
+            "Dynamic menu management",
+            "WhatsApp ordering integration",
+            "Gallery and media management",
+            "SEO-optimized pages"
+        ],
+        "overview": "Designed and developed a full-featured restaurant website with a reservation system, menu management, and online ordering integration to increase customer engagement.",
+        "display_order": 6,
+        "featured": false,
+        "created_at": "2024-04-01"
+    },
+    {
+        "id": "project-007",
+        "title": "Healthcare Clinic Website",
+        "description": "Medical clinic website with appointment booking, doctor profiles, services catalog, and patient contact system.",
+        "thumbnail": "assets/images/projects/thumbnails/07.png",
+        "gallery": [
+            "assets/images/projects/full-website/07.png"
+        ],
+        "category": "web",
+        "subcategory": "corporate",
+        "tech_stack": [
+            "PHP",
+            "MySQL",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Appointment booking system",
+            "Doctor profile pages",
+            "Services catalog",
+            "Patient contact management",
+            "HIPAA-friendly design"
+        ],
+        "overview": "Developed a professional healthcare website with a patient-friendly interface, featuring appointment scheduling, doctor profiles, and a complete services catalog.",
+        "display_order": 7,
+        "featured": false,
+        "created_at": "2024-04-15"
+    },
+    {
+        "id": "project-008",
+        "title": "SaaS Dashboard — Custom CMS",
+        "description": "Internal SaaS dashboard with user authentication, role-based access, content management modules, and reporting tables.",
+        "thumbnail": "assets/images/projects/thumbnails/08.png",
+        "gallery": [
+            "assets/images/projects/full-website/08.png"
+        ],
+        "category": "web",
+        "subcategory": "custom-app",
+        "tech_stack": [
+            "PHP",
+            "MySQL",
+            "Laravel",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "User authentication & roles",
+            "Role-based access control",
+            "Content management modules",
+            "Reporting and analytics",
+            "RESTful API integration"
+        ],
+        "overview": "Built a powerful internal management platform for a SaaS company, with role-based access, dynamic content modules, and real-time reporting — all within a custom-built PHP/Laravel framework.",
+        "display_order": 8,
+        "featured": true,
+        "created_at": "2024-05-01"
+    },
+    {
+        "id": "project-009",
+        "title": "Law Firm Website",
+        "description": "Professional law firm website with practice areas, attorney bios, case results, and a secure client inquiry portal.",
+        "thumbnail": "assets/images/projects/thumbnails/09.png",
+        "gallery": [
+            "assets/images/projects/full-website/09.png"
+        ],
+        "category": "web",
+        "subcategory": "corporate",
+        "tech_stack": [
+            "WordPress",
+            "PHP",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Practice areas section",
+            "Attorney profile pages",
+            "Case results showcase",
+            "Secure client inquiry form",
+            "Multilingual support"
+        ],
+        "overview": "Developed a polished law firm website conveying trust and expertise, with structured practice area pages, attorney profiles, and a secure inquiry system.",
+        "display_order": 9,
+        "featured": false,
+        "created_at": "2024-05-15"
+    },
+    {
+        "id": "project-010",
+        "title": "Shopify E-Commerce Store",
+        "description": "Custom Shopify theme development with branded product pages, collections, and a streamlined checkout experience.",
+        "thumbnail": "assets/images/projects/thumbnails/10.png",
+        "gallery": [
+            "assets/images/projects/full-website/10.png"
+        ],
+        "category": "web",
+        "subcategory": "ecommerce",
+        "tech_stack": [
+            "Shopify",
+            "Liquid",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Custom Shopify Liquid theme",
+            "Product collections & filters",
+            "Brand-consistent design",
+            "Optimized checkout UX",
+            "Mobile-first responsive"
+        ],
+        "overview": "Designed and developed a fully customized Shopify storefront, delivering a branded shopping experience that increased conversion rates through improved UX and visual design.",
+        "display_order": 10,
+        "featured": false,
+        "created_at": "2024-06-01"
+    },
+    {
+        "id": "project-011",
+        "title": "Education Platform Portal",
+        "description": "Online learning portal with course listings, student enrollment, video lesson delivery, and progress tracking.",
+        "thumbnail": "assets/images/projects/thumbnails/11.png",
+        "gallery": [
+            "assets/images/projects/full-website/11.png"
+        ],
+        "category": "web",
+        "subcategory": "custom-app",
+        "tech_stack": [
+            "PHP",
+            "MySQL",
+            "HTML/CSS",
+            "JavaScript",
+            "Bootstrap"
+        ],
+        "live_url": "",
+        "features": [
+            "Course catalog with search",
+            "Student enrollment system",
+            "Video lesson management",
+            "Progress tracking dashboard",
+            "Email notifications"
+        ],
+        "overview": "Built a comprehensive e-learning portal featuring course management, student enrollment, and progress tracking — enabling an institute to deliver online education at scale.",
+        "display_order": 11,
+        "featured": false,
+        "created_at": "2024-06-15"
+    },
+    {
+        "id": "project-012",
+        "title": "Inventory Management System",
+        "description": "Custom inventory and stock tracking application with supplier management, low-stock alerts, and reporting.",
+        "thumbnail": "assets/images/projects/thumbnails/12.png",
+        "gallery": [
+            "assets/images/projects/full-website/12.png"
+        ],
+        "category": "web",
+        "subcategory": "custom-app",
+        "tech_stack": [
+            "PHP",
+            "MySQL",
+            "Laravel",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Stock tracking in real time",
+            "Supplier management module",
+            "Low-stock email alerts",
+            "Purchase order management",
+            "Reporting & export"
+        ],
+        "overview": "Developed a fully custom inventory management system for a retail business, enabling real-time stock tracking, purchase order management, and automated low-stock alerts.",
+        "display_order": 12,
+        "featured": false,
+        "created_at": "2024-07-01"
+    },
+    {
+        "id": "project-013",
+        "title": "Personal Portfolio Website",
+        "description": "Built a custom portfolio website with a glassmorphism dark theme, smooth animations, and a multi-step contact system.",
+        "thumbnail": "assets/images/projects/thumbnails/13.png",
+        "gallery": [
+            "assets/images/projects/full-website/13.png"
+        ],
+        "category": "web",
+        "subcategory": "corporate",
+        "tech_stack": [
+            "PHP",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Glassmorphism dark theme design",
+            "Smooth scroll animations",
+            "Multi-step contact form",
+            "Project portfolio filtering",
+            "SEO-optimized"
+        ],
+        "overview": "Designed and built a high-end personal portfolio website for a creative professional, featuring a glassmorphism UI, animated sections, and a dynamic project showcase with category filtering.",
+        "display_order": 13,
+        "featured": false,
+        "created_at": "2024-07-15"
+    },
+    {
+        "id": "project-014",
+        "title": "Event Management Website",
+        "description": "Event booking and management website with ticket purchasing, event listings, gallery, and admin control panel.",
+        "thumbnail": "assets/images/projects/thumbnails/14.png",
+        "gallery": [
+            "assets/images/projects/full-website/14.png"
+        ],
+        "category": "web",
+        "subcategory": "wordpress",
+        "tech_stack": [
+            "WordPress",
+            "PHP",
+            "HTML/CSS",
+            "JavaScript"
+        ],
+        "live_url": "",
+        "features": [
+            "Event listings and detail pages",
+            "Ticket booking integration",
+            "Event gallery management",
+            "Admin control panel",
+            "Email notifications"
+        ],
+        "overview": "Built an event management website enabling clients to browse and book tickets for upcoming events, with a complete admin interface for managing event listings and attendees.",
+        "display_order": 14,
+        "featured": false,
+        "created_at": "2024-08-01"
+    },
+    {
+        "id": "project-015",
+        "title": "Graphics Design Portfolio",
+        "description": "A curated collection of graphic design work including logo designs, brochures, social media kits, and brand identities.",
+        "thumbnail": "assets/images/projects/thumbnails/15.jpg",
+        "gallery": [
+            "assets/images/projects/graphicswork/01.jpg",
+            "assets/images/projects/graphicswork/02.jpg",
+            "assets/images/projects/graphicswork/03.jpg",
+            "assets/images/projects/graphicswork/04.jpg",
+            "assets/images/projects/graphicswork/05.jpg"
+        ],
+        "category": "design",
+        "subcategory": "branding",
+        "tech_stack": [
+            "Photoshop",
+            "Illustrator",
+            "Figma",
+            "CorelDRAW"
+        ],
+        "live_url": "",
+        "features": [
+            "Logo design & brand identity",
+            "Brochures and print design",
+            "Social media visual kits",
+            "Marketing collateral",
+            "Business stationery"
+        ],
+        "overview": "A comprehensive showcase of graphic design work spanning logo design, brand identities, print materials, and social media visual kits — delivered for clients across various industries.",
+        "display_order": 15,
+        "featured": false,
+        "created_at": "2024-08-15"
+    },
+    {
+        "id": "proj-praesentium-nostrud",
+        "title": "Praesentium nostrud",
+        "description": "Impedit tenetur vol",
+        "thumbnail": "",
+        "gallery": [],
+        "category": "web",
+        "subcategory": "ui-ux",
+        "tech_stack": [
+            "Autem qui et esse d"
+        ],
+        "live_url": "https://www.sag.co",
+        "features": [
+            "Repudiandae enim con"
+        ],
+        "overview": "Dolorem in quia aliq",
+        "display_order": 20,
+        "featured": true,
+        "created_at": "2026-03-25"
+    }
+]
