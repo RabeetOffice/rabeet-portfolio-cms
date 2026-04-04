@@ -29,11 +29,11 @@ $featured_rows = $db->query("
 
 $featured_projects = array_map(function ($row) {
     $row['tech_stack'] = json_decode($row['tech_stack'] ?? '[]', true) ?: [];
-    $row['gallery']    = json_decode($row['gallery']    ?? '[]', true) ?: [];
-    $row['features']   = json_decode($row['features']   ?? '[]', true) ?: [];
-    $row['image']       = $row['thumbnail'] ?? '';
-    $row['id']          = $row['slug'];
-    $row['category']    = $row['category_slug']    ?? '';
+    $row['gallery'] = json_decode($row['gallery'] ?? '[]', true) ?: [];
+    $row['features'] = json_decode($row['features'] ?? '[]', true) ?: [];
+    $row['image'] = $row['thumbnail'] ?? '';
+    $row['id'] = $row['slug'];
+    $row['category'] = $row['category_slug'] ?? '';
     $row['subcategory'] = $row['subcategory_slug'] ?? '';
     return $row;
 }, $featured_rows);
@@ -78,7 +78,7 @@ require_once __DIR__ . '/includes/header.php';
                             Verified
                         </span>
                     </div>
-                    <h2 class="profile-title animate-hero-title">Full Stack Designer & Web Developer</h2>
+                    <h2 class="profile-title animate-hero-title"><?php echo e($site_config['hero_role1']); ?> &amp; <?php echo e($site_config['hero_role2']); ?></h2>
                     <p class="profile-tagline animate-hero-tagline">
                         <?php echo e($site_config['description']); ?>
                     </p>
@@ -98,16 +98,14 @@ require_once __DIR__ . '/includes/header.php';
             <!-- Bottom Row: Bio + Meta -->
             <div class="profile-bottom-row">
                 <p class="profile-bio animate-hero-bio">
-                    I create visually stunning and user-friendly websites that effectively convey a brand's message.
-                    Specialising in custom PHP development, CMS architecture, and UI/UX design — I bring responsive,
-                    SEO-tuned digital products to life from concept to deployment.
+                    <?php echo e($site_config['hero_bio']); ?>
                 </p>
 
                 <!-- Meta Info -->
                 <div class="profile-meta animate-hero-meta">
                     <span class="status-badge">
                         <span class="dot"></span>
-                        Head of Production @ ZEPHTECH DIGITAL
+                        <?php echo e($site_config['availability']); ?>
                     </span>
                     <span class="meta-item">
                         <i class="fas fa-map-marker-alt"></i>
@@ -129,23 +127,13 @@ require_once __DIR__ . '/includes/header.php';
             <div class="about-content">
                 <div class="about-text">
                     <h2 class="animate-heading">About <span class="accent">Me</span></h2>
-                    <p class="animate-paragraph">
-                        I'm a Full Stack Developer and Head of Production based in Karachi, Pakistan, with 4+ years
-                        of experience building custom websites, PHP applications, and CMS systems for clients across
-                        multiple industries. My work spans everything from pixel-perfect front-end implementations
-                        to robust backend architectures.
-                    </p>
-                    <p class="animate-paragraph">
-                        I have a strong foundation in HTML, CSS, JavaScript, PHP, WordPress, and custom CMS
-                        development — complemented by deep expertise in UI/UX design using Figma and Adobe XD.
-                        I also handle brand identity, graphic design, and SEO, making me a true end-to-end
-                        digital partner for clients and agencies.
-                    </p>
-                    <p class="animate-paragraph">
-                        Currently leading the Production department at ZEPHTECH DIGITAL, where I oversee the
-                        full lifecycle of web, design, and e-book production projects — managing teams and
-                        maintaining the highest standards across every deliverable.
-                    </p>
+                    <?php
+                    // Render about_text: split by newlines into paragraphs, fallback to single paragraph
+                    $about_paragraphs = array_filter(array_map('trim', explode("\n", $site_config['about_text'])));
+                    if (empty($about_paragraphs)) $about_paragraphs = [$site_config['about_text']];
+                    foreach ($about_paragraphs as $para): ?>
+                        <p class="animate-paragraph"><?php echo e($para); ?></p>
+                    <?php endforeach; ?>
                 </div>
 
                 <!-- Animated SVG Illustration -->
@@ -226,7 +214,7 @@ require_once __DIR__ . '/includes/header.php';
 <!-- =====================================================================
      SERVICES SECTION
      ===================================================================== -->
-     <section class="services-section section" id="services">
+<section class="services-section section" id="services">
     <div class="container">
         <div class="section-header">
             <span class="section-label animate-label">Services</span>
@@ -251,7 +239,7 @@ require_once __DIR__ . '/includes/header.php';
 <!-- =====================================================================
      WORKFLOW SECTION
      ===================================================================== -->
-     <section class="workflow-section section" id="workflow">
+<section class="workflow-section section" id="workflow">
     <div class="container">
         <div class="section-header">
             <span class="section-label animate-label">Process</span>
@@ -276,32 +264,32 @@ require_once __DIR__ . '/includes/header.php';
      FEATURED PROJECTS SECTION
      ===================================================================== -->
 <?php if (!empty($featured_projects)): ?>
-<section class="featured-projects-section section" id="featured-projects">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-label animate-label">Portfolio</span>
-            <h2 class="section-title animate-heading">Featured <span class="accent">Projects</span></h2>
-            <p class="section-description animate-description">
-                A curated selection of my best work across web development, design, and digital production.
-            </p>
-        </div>
+    <section class="featured-projects-section section" id="featured-projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label animate-label">Portfolio</span>
+                <h2 class="section-title animate-heading">Featured <span class="accent">Projects</span></h2>
+                <p class="section-description animate-description">
+                    A curated selection of my best work across web development, design, and digital production.
+                </p>
+            </div>
 
-        <!-- Portfolio Grid -->
-        <div class="portfolio-grid" id="portfolioGrid">
-            <?php foreach ($featured_projects as $project): ?>
-                <?= render_project_card($project) ?>
-            <?php endforeach; ?>
-        </div>
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid" id="portfolioGrid">
+                <?php foreach ($featured_projects as $project): ?>
+                    <?= render_project_card($project) ?>
+                <?php endforeach; ?>
+            </div>
 
-        <!-- View All Portfolio CTA -->
-        <div class="fp-cta-wrap">
-            <a href="portfolio.php" class="btn btn-primary btn-large">
-                <i class="fas fa-grid"></i>
-                View All Portfolio
-            </a>
+            <!-- View All Portfolio CTA -->
+            <div class="fp-cta-wrap">
+                <a href="portfolio.php" class="btn btn-primary btn-large">
+                    <i class="fas fa-grid"></i>
+                    View All Portfolio
+                </a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 <?php endif; ?>
 
 
@@ -319,28 +307,28 @@ require_once __DIR__ . '/includes/header.php';
      ===================================================================== -->
 <?php $latest_posts = get_latest_posts(3); ?>
 <?php if (!empty($latest_posts)): ?>
-<section class="latest-blog-section section" id="blog">
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Latest <span class="accent">Articles</span></h2>
-            <div class="section-line"></div>
-        </div>
+    <section class="latest-blog-section section" id="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest <span class="accent">Articles</span></h2>
+                <div class="section-line"></div>
+            </div>
 
-        <!-- Blog Grid -->
-        <div class="blog-grid">
-            <?php foreach ($latest_posts as $post): ?>
-                <?php echo render_blog_card($post); ?>
-            <?php endforeach; ?>
-        </div>
+            <!-- Blog Grid -->
+            <div class="blog-grid">
+                <?php foreach ($latest_posts as $post): ?>
+                    <?php echo render_blog_card($post); ?>
+                <?php endforeach; ?>
+            </div>
 
-        <div class="fp-cta-wrap" style="margin-top: 30px;">
-            <a href="blog.php" class="btn btn-outline btn-large">
-                <i class="fas fa-newspaper"></i>
-                Read All Articles
-            </a>
+            <div class="fp-cta-wrap" style="margin-top: 30px;">
+                <a href="blog.php" class="btn btn-outline btn-large">
+                    <i class="fas fa-newspaper"></i>
+                    Read All Articles
+                </a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 <?php endif; ?>
 
 <!-- =====================================================================

@@ -135,6 +135,71 @@ input[type=checkbox].toggle::after{content:'';position:absolute;width:14px;heigh
 input[type=checkbox].toggle:checked::after{left:19px}
 @media(max-width:900px){.sidebar{display:none}.form-grid{grid-template-columns:1fr}.content{padding:16px}}
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Real-time Image Previews
+    document.querySelectorAll('.upload-zone input[type="file"]').forEach(input => {
+        input.addEventListener('change', function() {
+            const zone = this.closest('.upload-zone');
+            
+            // Remove previous previews if not multiple
+            if (!this.multiple) {
+                const existing = zone.querySelectorAll('.preview-container');
+                existing.forEach(el => el.remove());
+            }
+
+            if (!this.files || !this.files.length) return;
+
+            Array.from(this.files).forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'preview-container';
+                wrapper.style.cssText = 'position: relative; margin-top: 12px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--bg2);';
+                
+                const loader = document.createElement('div');
+                loader.className = 'preview-loader';
+                loader.innerHTML = '<i class="fas fa-spinner fa-spin" style="font-size: 24px; color: var(--accent);"></i>';
+                loader.style.cssText = 'position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); z-index: 10;';
+                wrapper.appendChild(loader);
+
+                const img = document.createElement('img');
+                img.style.cssText = 'width: 100%; max-height: 200px; object-fit: contain; display: block; border-radius: 8px;';
+                wrapper.appendChild(img);
+                
+                zone.appendChild(wrapper);
+
+                const reader = new FileReader();
+                reader.onload = e => {
+                    img.src = e.target.result;
+                    loader.remove();
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+    });
+
+    // 2. Global Form Submit Loader (for uploads taking time)
+    document.addEventListener('submit', (e) => {
+        // Prevent adding multiple loaders
+        if (document.getElementById('global-loader')) return;
+        
+        // Show loader for POST requests
+        if (e.target.method && e.target.method.toLowerCase() === 'post') {
+            const loader = document.createElement('div');
+            loader.id = 'global-loader';
+            loader.innerHTML = `
+                <div style="position: fixed; inset: 0; background: rgba(12, 12, 14, 0.85); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+                    <i class="fas fa-circle-notch fa-spin" style="font-size: 50px; color: var(--accent); margin-bottom: 20px;"></i>
+                    <h2 style="color: #fff; font-size: 20px; font-weight: 700;">Processing...</h2>
+                    <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">Please wait while your request is being processed.</p>
+                </div>
+            `;
+            document.body.appendChild(loader);
+        }
+    });
+});
+</script>
 </head>
 <?php }
 
@@ -169,6 +234,9 @@ function admin_sidebar(string $active, array $counts = []): void { ?>
     </a>
     <a href="services.php" class="nav-link <?= $active === 'services' ? 'active' : '' ?>">
       <i class="fas fa-concierge-bell"></i> Services
+    </a>
+    <a href="reviews.php" class="nav-link <?= $active === 'reviews' ? 'active' : '' ?>">
+      <i class="fas fa-star"></i> Reviews
     </a>
     <div class="sb-section">Blog</div>
     <a href="blog.php" class="nav-link <?= $active === 'blog' ? 'active' : '' ?>">

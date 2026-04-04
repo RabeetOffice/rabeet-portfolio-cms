@@ -12,9 +12,9 @@ if (!isset($site_config) || !isset($social_links)) {
         <div class="footer-content">
             <div class="footer-brand">
                 <a href="index.php" class="footer-logo">
-                    <span class="logo-text">Rabeet<span class="logo-accent">.</span></span>
+                    <span class="logo-text"><?php echo e($site_config['name']); ?><span class="logo-accent">.</span></span>
                 </a>
-                <p class="footer-tagline">Building digital experiences that convert and scale.</p>
+                <p class="footer-tagline"><?php echo e($site_config['description']); ?></p>
             </div>
 
             <div class="footer-links">
@@ -32,26 +32,14 @@ if (!isset($site_config) || !isset($social_links)) {
                 <div class="footer-column">
                     <h4 class="footer-heading">Connect</h4>
                     <div class="social-links">
-                        <a href="<?php echo e($social_links['linkedin']); ?>" target="_blank" rel="noopener"
-                            aria-label="LinkedIn" class="social-link">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['github']); ?>" target="_blank" rel="noopener"
-                            aria-label="GitHub" class="social-link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['twitter']); ?>" target="_blank" rel="noopener"
-                            aria-label="Twitter" class="social-link">
-                            <i class="fab fa-x-twitter"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['dribbble']); ?>" target="_blank" rel="noopener"
-                            aria-label="Dribbble" class="social-link">
-                            <i class="fab fa-dribbble"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['behance']); ?>" target="_blank" rel="noopener"
-                            aria-label="Behance" class="social-link">
-                            <i class="fab fa-behance"></i>
-                        </a>
+                        <?php foreach ($social_links as $platform => $url): ?>
+                            <?php if (!empty($url)): ?>
+                                <a href="<?php echo e($url); ?>" target="_blank" rel="noopener"
+                                    aria-label="<?php echo e(ucfirst($platform)); ?>" class="social-link">
+                                    <i class="<?php echo get_social_icon($platform); ?>"></i>
+                                </a>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </div>
@@ -165,6 +153,7 @@ if (isset($services) && !empty($services)) {
 ?>
 
 <!-- Scripts -->
+<script src="<?php echo asset('js/transitions.js'); ?>"></script>
 <script src="<?php echo asset('js/main.js'); ?>"></script>
 </body>
 

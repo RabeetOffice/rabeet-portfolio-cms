@@ -212,7 +212,7 @@ function render_project_form(?array $p): void {
         <input type="text" name="title" value="<?= e($p['title']??'') ?>" required placeholder="e.g. E-Commerce Website for XYZ">
       </div>
       <div class="fg"><label>Category</label>
-        <select name="category_id" id="cat_select" onchange="loadSubcategories(this.value)">
+        <select name="category_id" id="cat_select">
           <option value="">— Select Category —</option>
           <?php foreach ($parents as $c): ?>
           <option value="<?= $c['id'] ?>" <?= $cur_cat == $c['id'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
@@ -275,12 +275,15 @@ function render_project_form(?array $p): void {
         <?php if (!empty($p['thumbnail'])): ?><div class="current-img"><img src="<?= e(img_url($p['thumbnail'])) ?>"></div><?php endif; ?>
       </div>
       <div class="fg">
-        <label>Gallery Images <span style="font-weight:400;text-transform:none">(multiple)</span></label>
-        <div class="upload-zone"><input type="file" name="gallery[]" accept="image/*" multiple>
-          <i class="fas fa-images"></i><p>Upload additional images</p><p style="font-size:11px;margin-top:4px">Multiple allowed</p>
+        <label>Gallery Images <span style="font-weight:400;text-transform:none">(multiple · max 50)</span></label>
+        <div class="upload-zone" id="galleryZone">
+          <input type="file" name="gallery[]" accept="image/*" multiple id="galleryInput">
+          <i class="fas fa-images"></i><p>Upload additional images</p>
+          <p style="font-size:11px;margin-top:4px">Max 50 images · JPG, PNG, WebP</p>
         </div>
+        <div id="galCount" style="font-size:11px;color:var(--muted);margin-top:6px"></div>
         <?php if (!empty($p['gallery'])): ?>
-        <div class="gallery-row">
+        <div class="gallery-row" id="galRow">
           <?php foreach ($p['gallery'] as $img): ?>
           <div class="gal-item">
             <img src="<?= e(img_url($img)) ?>">
@@ -304,8 +307,10 @@ function render_project_form(?array $p): void {
 const PRELOADED_CAT = <?= $cur_cat ?: 0 ?>;
 const PRELOADED_SUB = <?= $cur_sub ?: 0 ?>;
 
-async function loadSubcategories(parentId, selectVal = 0) {
+async function loadSubcategories(parentId, selectVal = 0, force = false) {
   const sel = document.getElementById('subcat_select');
+  // On page-load (not force), if PHP already rendered options, skip AJAX
+  if (!force && sel.options.length > 1) return;
   sel.innerHTML = '<option value="">— Select Subcategory —</option>';
   if (!parentId) return;
   const res = await fetch('api.php?action=subcategories&parent_id=' + parentId);
@@ -315,8 +320,23 @@ async function loadSubcategories(parentId, selectVal = 0) {
     sel.add(o);
   });
 }
-// On page load for edit page
-if (PRELOADED_CAT) loadSubcategories(PRELOADED_CAT, PRELOADED_SUB);
+// Only trigger AJAX on load if NO PHP subcategories were pre-rendered
+document.addEventListener('DOMContentLoaded', () => {
+  if (PRELOADED_CAT) {
+    const sel = document.getElementById('subcat_select');
+    if (sel.options.length <= 1) {
+      // No PHP options — load via AJAX
+      loadSubcategories(PRELOADED_CAT, PRELOADED_SUB, true);
+    } else {
+      // PHP already rendered options — just ensure correct value is selected
+      sel.value = PRELOADED_SUB || '';
+    }
+  }
+});
+// User changes category — always reload subcategories
+document.getElementById('cat_select').addEventListener('change', function() {
+  loadSubcategories(this.value, 0, true);
+});
 
 function removeGal(btn, url) {
   const div = btn.closest('.gal-item');
@@ -326,7 +346,37 @@ function removeGal(btn, url) {
   div.querySelector('input[name="existing_gallery[]"]')?.remove();
   div.style.opacity = '0.3';
   btn.disabled = true;
+  updateGalCount();
 }
+
+const MAX_GALLERY = 50;
+function updateGalCount() {
+  const existing = document.querySelectorAll('#galRow .gal-item:not([style*="opacity: 0.3"]):not([style*="opacity:0.3"])').length;
+  const fileInput = document.getElementById('galleryInput');
+  const newFiles = fileInput ? fileInput.files.length : 0;
+  const total = existing + newFiles;
+  const el = document.getElementById('galCount');
+  if (el) {
+    el.textContent = total > 0 ? `${total} / ${MAX_GALLERY} images` : '';
+    el.style.color = total >= MAX_GALLERY ? '#ef4444' : 'var(--muted)';
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  updateGalCount();
+  const inp = document.getElementById('galleryInput');
+  if (inp) {
+    inp.addEventListener('change', function() {
+      const row = document.getElementById('galRow');
+      const existing = row ? row.querySelectorAll('.gal-item').length : 0;
+      const remaining = MAX_GALLERY - existing;
+      if (this.files.length > remaining) {
+        alert(`You can only add ${remaining} more image(s). Maximum is ${MAX_GALLERY} total.`);
+        this.value = '';
+      }
+      updateGalCount();
+    });
+  }
+});
 </script>
 </body></html>
 <?php }

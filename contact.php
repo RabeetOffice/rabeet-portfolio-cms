@@ -88,26 +88,14 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="contact-social">
                     <h4>Connect With Me</h4>
                     <div class="social-links">
-                        <a href="<?php echo e($social_links['linkedin']); ?>" target="_blank" rel="noopener"
-                            class="social-link">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['github']); ?>" target="_blank" rel="noopener"
-                            class="social-link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['twitter']); ?>" target="_blank" rel="noopener"
-                            class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['dribbble']); ?>" target="_blank" rel="noopener"
-                            class="social-link">
-                            <i class="fab fa-dribbble"></i>
-                        </a>
-                        <a href="<?php echo e($social_links['behance']); ?>" target="_blank" rel="noopener"
-                            class="social-link">
-                            <i class="fab fa-behance"></i>
-                        </a>
+                        <?php foreach ($social_links as $platform => $url): ?>
+                            <?php if (!empty($url)): ?>
+                                <a href="<?php echo e($url); ?>" target="_blank" rel="noopener"
+                                    class="social-link" aria-label="<?php echo e(ucfirst($platform)); ?>">
+                                    <i class="<?php echo get_social_icon($platform); ?>"></i>
+                                </a>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </div>

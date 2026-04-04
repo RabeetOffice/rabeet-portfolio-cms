@@ -2,9 +2,12 @@
 /**
  * Helper Functions
  * Reusable functions for rendering components
- * 
+ *
  * @package RabeetPortfolio
  */
+
+// Load lightweight frontend DB connection
+require_once __DIR__ . '/db.php';
 
 /**
  * Sanitize output for HTML display
@@ -17,13 +20,47 @@ if (!function_exists('e')) {
 }
 
 /**
+ * Get FontAwesome icon class for a social platform
+ */
+function get_social_icon(string $platform): string
+{
+    $platform = strtolower(trim($platform));
+    return match ($platform) {
+        'linkedin'  => 'fab fa-linkedin-in',
+        'github'    => 'fab fa-github',
+        'twitter'   => 'fab fa-x-twitter',
+        'dribbble'  => 'fab fa-dribbble',
+        'behance'   => 'fab fa-behance',
+        'instagram' => 'fab fa-instagram',
+        'facebook'  => 'fab fa-facebook-f',
+        'youtube'   => 'fab fa-youtube',
+        'whatsapp'  => 'fab fa-whatsapp',
+        'telegram'  => 'fab fa-telegram-plane',
+        default     => 'fas fa-link'
+    };
+}
+
+/**
  * Get asset URL with cache busting
+ * Uses SITE_BASE for env-agnostic paths
  */
 function asset($path)
 {
     $file_path = SITE_ROOT . '/assets/' . ltrim($path, '/');
-    $version = file_exists($file_path) ? filemtime($file_path) : time();
-    return 'assets/' . ltrim($path, '/') . '?v=' . $version;
+    $version   = file_exists($file_path) ? filemtime($file_path) : time();
+    return SITE_BASE . '/assets/' . ltrim($path, '/') . '?v=' . $version;
+}
+
+/**
+ * Convert a stored image path → correct URL for current environment
+ */
+function site_img(string $path): string
+{
+    if (!$path) return '';
+    if (str_starts_with($path, 'http')) return $path;
+    // Strip any stale /rabeet/ prefix
+    $path = preg_replace('#^/rabeet/#i', '', ltrim($path, '/'));
+    return SITE_BASE . '/' . ltrim($path, '/');
 }
 
 /**
@@ -51,24 +88,29 @@ function render_service_card($service)
  */
 function render_project_card($project)
 {
-    $image = e($project['image']);
-    $title = e($project['title']);
+    $raw_img     = $project['image'] ?? $project['thumbnail'] ?? '';
+    $image       = site_img($raw_img);
+    $title       = e($project['title']);
     $description = e($project['description']);
-    $tech_stack = $project['tech_stack'];
-    $category = e($project['category']);
-    $subcategory = isset($project['subcategory']) ? e($project['subcategory']) : '';
-    $project_id = isset($project['id']) ? e($project['id']) : 'project-' . uniqid();
-    $link = 'project.php?id=' . urlencode($project_id);
+    $tech_stack  = $project['tech_stack'] ?? [];
+    $category    = e($project['category'] ?? '');
+    $subcategory = e($project['subcategory'] ?? '');
+    $project_id  = e($project['id'] ?? ('project-' . uniqid()));
+    $link        = SITE_BASE . '/project.php?id=' . urlencode($project_id);
 
     $tech_html = '';
     foreach ($tech_stack as $tech) {
         $tech_html .= '<span class="tech-tag">' . e($tech) . '</span>';
     }
 
+    $img_html = $image
+        ? '<img src="' . $image . '" alt="' . $title . ' project screenshot" loading="lazy" decoding="async" width="600" height="400">'
+        : '<div class="project-img-placeholder"><i class="fas fa-image"></i></div>';
+
     return <<<HTML
     <div class="project-card glass-card animate-card" data-category="{$category}" data-subcategory="{$subcategory}">
         <div class="project-image">
-            <img src="{$image}" alt="{$title}" loading="lazy">
+            {$img_html}
             <div class="project-overlay">
                 <a href="{$link}" class="btn btn-small">View Project</a>
             </div>
@@ -87,16 +129,19 @@ function render_project_card($project)
  */
 function render_blog_card($post)
 {
-    $slug        = e($post['slug']);
-    $title       = e($post['title']);
-    $excerpt     = e(strip_tags($post['excerpt']));
-    $category    = e($post['category'] ?? 'General');
-    $cover       = $post['cover_image'] ? htmlspecialchars($post['cover_image']) : '';
-    $read_time   = (int)($post['read_time'] ?? 5);
-    $date        = isset($post['created_at']) ? date('M j, Y', strtotime($post['created_at'])) : '';
-    $link        = 'blog-post.php?id=' . urlencode($post['slug']);
-    $cover_html  = $cover
-        ? '<img src="' . htmlspecialchars(str_starts_with($cover,'/') ? $cover : '/rabeet/'.$cover) . '" alt="' . $title . '" loading="lazy">'
+    $slug      = e($post['slug']);
+    $title     = e($post['title']);
+    $excerpt   = e(strip_tags($post['excerpt']));
+    $category  = e($post['category'] ?? 'General');
+    $cover     = $post['cover_image'] ?? '';
+    $read_time = (int)($post['read_time'] ?? 5);
+    $date      = isset($post['created_at']) ? date('M j, Y', strtotime($post['created_at'])) : '';
+    $dt        = isset($post['created_at']) ? date('Y-m-d', strtotime($post['created_at'])) : '';
+    $link      = SITE_BASE . '/blog-post.php?id=' . urlencode($post['slug']);
+
+    $final_cover = site_img($cover);
+    $cover_html  = $final_cover
+        ? '<img src="' . htmlspecialchars($final_cover) . '" alt="' . $title . '" loading="lazy" decoding="async">'
         : '<div class="blog-card-cover-placeholder"><i class="fas fa-newspaper"></i></div>';
 
     return <<<HTML
@@ -114,7 +159,7 @@ function render_blog_card($post)
             </h3>
             <p class="blog-card-excerpt">{$excerpt}</p>
             <div class="blog-card-footer">
-                <time class="blog-card-date" datetime="">{$date}</time>
+                <time class="blog-card-date" datetime="{$dt}">{$date}</time>
                 <a href="{$link}" class="blog-card-read-more" aria-label="Read {$title}">
                     Read More <i class="fas fa-arrow-right"></i>
                 </a>
@@ -130,10 +175,25 @@ function render_blog_card($post)
  */
 function render_testimonial($testimonial)
 {
-    $quote = e($testimonial['quote']);
-    $name = e($testimonial['name']);
-    $role = e($testimonial['role']);
-    $image = e($testimonial['image']);
+    $quote   = e($testimonial['quote']);
+    $name    = e($testimonial['name']);
+    $role    = e($testimonial['role']);
+    $company = e($testimonial['company'] ?? '');
+    $rating  = max(1, min(5, (int)($testimonial['rating'] ?? 5)));
+    // avatar can be a DB path (assets/images/avatars/...) or legacy full path
+    $avatar  = !empty($testimonial['avatar'])
+        ? e($testimonial['avatar'])
+        : (!empty($testimonial['image']) ? e($testimonial['image']) : 'assets/images/my-avatar.webp');
+
+    // Star rating HTML
+    $stars = '';
+    for ($i = 1; $i <= 5; $i++) {
+        $stars .= $i <= $rating
+            ? '<i class="fas fa-star" style="color:#ffb703;font-size:12px"></i>'
+            : '<i class="far fa-star" style="color:#ffb70350;font-size:12px"></i>';
+    }
+
+    $role_line = $role . ($company ? ' @ ' . $company : '');
 
     return <<<HTML
     <div class="testimonial-card glass-card animate-card">
@@ -141,13 +201,14 @@ function render_testimonial($testimonial)
             <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
             </svg>
+            <div class="testimonial-stars" style="margin-bottom:10px">{$stars}</div>
             <p class="testimonial-quote">{$quote}</p>
         </div>
         <div class="testimonial-author">
-            <img src="{$image}" alt="{$name}" class="author-image">
+            <img src="{$avatar}" alt="{$name}" class="author-image" loading="lazy">
             <div class="author-info">
                 <h4 class="author-name">{$name}</h4>
-                <p class="author-role">{$role}</p>
+                <p class="author-role">{$role_line}</p>
             </div>
         </div>
     </div>
@@ -686,14 +747,52 @@ function get_tools()
 }
 
 /**
- * Fetch testimonials
+ * Fetch testimonials — from DB reviews table if available, otherwise static file.
+ *
+ * DB columns: id, quote, name, role, company, avatar, rating, published, display_order
+ * render_testimonial() expects: quote, name, role, company, avatar, rating
  */
-function get_testimonials()
+function get_testimonials(): array
 {
     static $testimonials = null;
-    if ($testimonials === null) {
-        $testimonials = require __DIR__ . '/data/testimonials.php';
+    if ($testimonials !== null) return $testimonials;
+
+    // ── Try the reviews table ────────────────────────────────────────────
+    $db = get_frontend_db();
+    if ($db !== null) {
+        try {
+            $rows = $db
+                ->query('SELECT * FROM reviews WHERE published = 1 ORDER BY display_order ASC, id ASC')
+                ->fetchAll(PDO::FETCH_ASSOC);
+
+            if (!empty($rows)) {
+                // Normalise DB rows → shape expected by render_testimonial()
+                $testimonials = array_map(function (array $r): array {
+                    // avatar may be stored as a relative web path (assets/images/...)
+                    // site_img() makes it env-agnostic
+                    $avatar = !empty($r['avatar'])
+                        ? site_img($r['avatar'])
+                        : SITE_BASE . '/assets/images/my-avatar.webp';
+
+                    return [
+                        'quote'   => $r['quote']   ?? '',
+                        'name'    => $r['name']    ?? '',
+                        'role'    => $r['role']    ?? '',
+                        'company' => $r['company'] ?? '',
+                        'avatar'  => $avatar,
+                        'rating'  => (int)($r['rating'] ?? 5),
+                    ];
+                }, $rows);
+
+                return $testimonials;
+            }
+        } catch (Throwable $e) {
+            // DB query failed — fall through to static file
+        }
     }
+
+    // ── Static fallback ─────────────────────────────────────────────────
+    $testimonials = require __DIR__ . '/data/testimonials.php';
     return $testimonials;
 }
 

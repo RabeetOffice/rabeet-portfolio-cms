@@ -4,23 +4,25 @@
  */
 require_once __DIR__ . '/config.php';
 
-function get_db(): PDO {
-    static $pdo = null;
-    if ($pdo === null) {
-        try {
-            $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
-            $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES   => false,
-            ]);
-        } catch (PDOException $e) {
-            die('<div style="font-family:sans-serif;padding:40px;background:#0a0a0a;color:#ef4444;min-height:100vh">
-                <h2>Database Error</h2><p>' . htmlspecialchars($e->getMessage()) . '</p>
-                <p><a href="setup.php" style="color:#ffb703">Run Setup →</a></p></div>');
+if (!function_exists('get_db')) {
+    function get_db(): PDO {
+        static $pdo = null;
+        if ($pdo === null) {
+            try {
+                $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+                $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES   => false,
+                ]);
+            } catch (PDOException $e) {
+                die('<div style="font-family:sans-serif;padding:40px;background:#0a0a0a;color:#ef4444;min-height:100vh">
+                    <h2>Database Error</h2><p>' . htmlspecialchars($e->getMessage()) . '</p>
+                    <p><a href="setup.php" style="color:#ffb703">Run Setup →</a></p></div>');
+            }
         }
+        return $pdo;
     }
-    return $pdo;
 }
 
 function init_db(): void {
@@ -105,6 +107,20 @@ function init_db(): void {
         INDEX `idx_order` (`display_order`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+    // ── Reviews / Testimonials ────────────────────────────────────────
+    $db->exec("CREATE TABLE IF NOT EXISTS `reviews` (
+        `id`            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        `quote`         TEXT NOT NULL DEFAULT '',
+        `name`          VARCHAR(200) NOT NULL,
+        `role`          VARCHAR(200) NOT NULL DEFAULT '',
+        `company`       VARCHAR(200) NOT NULL DEFAULT '',
+        `avatar`        VARCHAR(300) NOT NULL DEFAULT '',
+        `rating`        TINYINT NOT NULL DEFAULT 5,
+        `published`     TINYINT(1) NOT NULL DEFAULT 1,
+        `display_order` SMALLINT NOT NULL DEFAULT 99,
+        INDEX `idx_order` (`display_order`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
     // ── Blog Posts ──────────────────────────────────────────────────
     $db->exec("CREATE TABLE IF NOT EXISTS `blog_posts` (
         `id`               INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -131,6 +147,7 @@ function init_db(): void {
     _seed_experience($db);
     _seed_education($db);
     _seed_services($db);
+    _seed_reviews($db);
 }
 
 function _seed_categories(PDO $db): void {
@@ -155,21 +172,37 @@ function _seed_categories(PDO $db): void {
 function _seed_settings(PDO $db): void {
     if ($db->query('SELECT COUNT(*) FROM site_settings')->fetchColumn() > 0) return;
     $rows = [
-        ['site_name',       'Rabeet Ahmed',                    'Site Name',          'general','text'],
-        ['site_tagline',    'Full Stack Developer & Head of Production','Tagline',   'general','text'],
-        ['site_description','Full Stack Developer based in Karachi, Pakistan.','Meta Description','general','textarea'],
-        ['contact_email',   'rabeetahmed@gmail.com',           'Email',              'contact','email'],
-        ['contact_phone',   '+92 313 2544478',                 'Phone',              'contact','tel'],
-        ['contact_location','Karachi, Pakistan',               'Location',           'contact','text'],
-        ['social_linkedin', 'https://www.linkedin.com/in/rabeetahmed/','LinkedIn',   'social', 'url'],
-        ['social_github',   '',                                'GitHub',             'social', 'url'],
-        ['social_instagram','',                                'Instagram',          'social', 'url'],
-        ['hero_greeting',   "Hi, I'm",                         'Hero Greeting',      'hero',   'text'],
-        ['hero_name',       'Rabeet Ahmed',                    'Hero Name',          'hero',   'text'],
-        ['hero_role1',      'Full Stack Developer',            'Role Line 1',        'hero',   'text'],
-        ['hero_role2',      'Head of Production',              'Role Line 2',        'hero',   'text'],
-        ['hero_bio',        'Building scalable digital products across web, design, and production for 4+ years.','Hero Bio','hero','textarea'],
-        ['about_text',      'I am a Full Stack Developer and Head of Production based in Karachi, Pakistan with 4+ years of experience.','About Text','about','textarea'],
+        // ── General / Brand ───────────────────────────────────────────
+        ['site_name',           'Rabeet Ahmed',                              'Site Name',              'general', 'text'],
+        ['site_tagline',        'Full Stack Developer & Head of Production', 'Tagline / Sub-title',    'general', 'text'],
+        ['site_description',    'Building responsive, high-converting digital experiences — from custom PHP & CMS platforms to pixel-perfect UI/UX design.', 'Meta Description', 'general', 'textarea'],
+        ['site_url',            'https://rabeetahmed.com',                   'Site URL (Live)',         'general', 'url'],
+        ['availability',        'Available for Freelance Projects',          'Availability Label',      'general', 'text'],
+        ['availability_status', 'available',                                 'Status (available/busy/away/offline)', 'general', 'text'],
+        ['response_time',       'Usually responds within 24 hours',          'Response Time Text',      'general', 'text'],
+
+        // ── Contact ───────────────────────────────────────────────────
+        ['contact_email',       'rabeetahmed0312@gmail.com',                 'Email Address',           'contact', 'email'],
+        ['contact_phone',       '+92 312 0000000',                           'Phone Number',            'contact', 'tel'],
+        ['contact_location',    'Karachi, Pakistan',                         'Location',                'contact', 'text'],
+
+        // ── Social Media ──────────────────────────────────────────────
+        ['social_linkedin',  'https://linkedin.com/in/rabeetahmed',  'LinkedIn URL',   'social', 'url'],
+        ['social_github',    'https://github.com/RabeetOffice',      'GitHub URL',     'social', 'url'],
+        ['social_twitter',   'https://twitter.com/rabeetahmed',      'Twitter/X URL',  'social', 'url'],
+        ['social_dribbble',  'https://dribbble.com/rabeetahmed',     'Dribbble URL',   'social', 'url'],
+        ['social_behance',   'https://behance.net/rabeetahmed',      'Behance URL',    'social', 'url'],
+        ['social_instagram', '',                                      'Instagram URL',  'social', 'url'],
+
+        // ── Hero Section ──────────────────────────────────────────────
+        ['hero_greeting', "Hi, I'm",                               'Hero Greeting',  'hero', 'text'],
+        ['hero_name',     'Rabeet Ahmed',                          'Hero Name',      'hero', 'text'],
+        ['hero_role1',    'Full Stack Developer',                   'Role Line 1',    'hero', 'text'],
+        ['hero_role2',    'Head of Production',                     'Role Line 2',    'hero', 'text'],
+        ['hero_bio',      'Building scalable digital products across web, design, and production for 4+ years.', 'Hero Bio', 'hero', 'textarea'],
+
+        // ── About Section ─────────────────────────────────────────────
+        ['about_text', 'I am a Full Stack Developer and Head of Production based in Karachi, Pakistan with 4+ years of experience.', 'About Text', 'about', 'textarea'],
     ];
     $st = $db->prepare("INSERT INTO site_settings (`key`,`value`,`label`,`group_name`,`type`) VALUES (?,?,?,?,?)");
     foreach ($rows as $r) $st->execute($r);
@@ -217,5 +250,17 @@ function _seed_services(PDO $db): void {
         ['fa-rocket',        'Performance & SEO',  'Page speed optimization, technical SEO, and Core Web Vitals improvements.',       6],
     ];
     $st = $db->prepare("INSERT INTO services (icon,title,description,display_order) VALUES (?,?,?,?)");
+    foreach ($rows as $r) $st->execute($r);
+}
+
+function _seed_reviews(PDO $db): void {
+    if ($db->query('SELECT COUNT(*) FROM reviews')->fetchColumn() > 0) return;
+    $rows = [
+        ['Rabeet has an excellent understanding of business layout design and fundamental design principles. His work consistently meets — and often exceeds — client expectations with precision and creative flair.','Abdul Wahab','Client','','',5,1,1],
+        ['Rabeet turns complex development challenges into seamless solutions. His calm, structured approach gives clients confidence throughout the project, and his delivery is always on point.','Muhammad Ansar Khan','Client','','',5,1,2],
+        ['Working with Rabeet was a game-changer. He transformed our concept into a modern, high-performing website that our customers love. The attention to detail and technical expertise is unmatched.','Sarah J.','Business Owner','','',5,1,3],
+        ['Professional, communicative, and incredibly skilled. Rabeet delivered exactly what we needed — a fast, beautiful website built to scale. I\'d hire him again without hesitation.','Michael C.','Startup Founder','','',5,1,4],
+    ];
+    $st = $db->prepare("INSERT INTO reviews (quote,name,role,company,avatar,rating,published,display_order) VALUES (?,?,?,?,?,?,?,?)");
     foreach ($rows as $r) $st->execute($r);
 }

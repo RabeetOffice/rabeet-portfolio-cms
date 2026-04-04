@@ -63,10 +63,29 @@ if ($next_project) $next_project['id'] = $next_project['slug'];
 // Category label from DB (not hardcoded)
 $cat_label = $project['category_name'] ?? ucfirst($project['category_slug'] ?? '');
 
-// Page meta
-$page_title = e($project['title']) . ' — Rabeet Ahmed';
+// Page meta — used by includes/header.php
+$page_title       = e($project['title']) . ' | Rabeet Ahmed Portfolio';
+$page_description = e($project['description'] ?: ('A portfolio project by Rabeet Ahmed — ' . $project['title']));
+$page_keywords    = e(implode(', ', array_merge(
+    $project['tech_stack'] ?? [],
+    [$cat_label, 'portfolio', 'Rabeet Ahmed', 'web development']
+)));
+$page_og_type     = 'article';
 require_once __DIR__ . '/includes/header.php';
+
+// Breadcrumb JSON-LD
+$breadcrumb_json = json_encode([
+    '@context' => 'https://schema.org',
+    '@type'    => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home',      'item' => $site_config['url']],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Portfolio', 'item' => $site_config['url'] . '/portfolio.php'],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $project['title'], 'item' => $site_config['url'] . '/project.php?id=' . urlencode($project['slug'])],
+    ]
+]);
 ?>
+<script type="application/ld+json"><?= $breadcrumb_json ?></script>
+
 
 <!-- =====================================================================
      PROJECT HERO
@@ -83,13 +102,9 @@ require_once __DIR__ . '/includes/header.php';
 
         <div class="project-hero-content" style="text-align:center;max-width:760px;margin:0 auto;">
             <div class="project-meta-row" style="justify-content:center;">
-                <?php
-                $cat_labels = ['web' => 'Web Development', 'design' => 'Design Work'];
-                $cat_label  = $cat_labels[$project['category']] ?? ucfirst($project['category']);
-                ?>
-                <span class="project-category-badge"><?= e($cat_label) ?></span>
-                <?php if (!empty($project['subcategory'])): ?>
-                <span class="project-subcategory-badge"><?= e(ucfirst(str_replace('-', ' ', $project['subcategory']))) ?></span>
+                <span class="project-category-badge"><?= e($cat_label ?: 'Uncategorized') ?></span>
+                <?php if (!empty($project['subcategory_name'])): ?>
+                <span class="project-subcategory-badge"><?= e($project['subcategory_name']) ?></span>
                 <?php endif; ?>
             </div>
             <h1 class="project-title animate-heading"><?= e($project['title']) ?></h1>
@@ -118,7 +133,7 @@ require_once __DIR__ . '/includes/header.php';
 <section class="project-showcase section">
     <div class="container">
         <div class="project-main-image animate-card">
-            <img src="<?= e($project['thumbnail']) ?>" alt="<?= e($project['title']) ?>" loading="eager">
+            <img src="<?= site_img($project['thumbnail']) ?>" alt="<?= e($project['title']) ?> — Project Screenshot" loading="eager" decoding="async">
         </div>
     </div>
 </section>
@@ -159,8 +174,8 @@ require_once __DIR__ . '/includes/header.php';
                     <div class="gallery-grid">
                         <?php foreach ($project['gallery'] as $img): ?>
                         <div class="gallery-item">
-                            <img src="<?= e($img) ?>" alt="<?= e($project['title']) ?> gallery" loading="lazy"
-                                 onclick="openLightbox(this.src)">
+                            <img src="<?= site_img($img) ?>" alt="<?= e($project['title']) ?> gallery image" loading="lazy"
+                                 decoding="async" onclick="openLightbox(this.src)">
                         </div>
                         <?php endforeach; ?>
                     </div>
