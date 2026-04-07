@@ -14,7 +14,7 @@ $msg        = '';
 function handle_review_image(): string
 {
     if (empty($_FILES['avatar']['name'])) return '';
-    $url = handle_upload($_FILES['avatar'], UPLOAD_THUMBNAILS, 'avatars');
+    $url = handle_upload($_FILES['avatar'], UPLOAD_DIR . 'avatars/', 'avatars');
     return $url ?: '';
 }
 

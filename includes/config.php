@@ -22,8 +22,9 @@ if (!defined('SITE_BASE')) {
 // ──────────────────────────────────────────────────────────────────────────────
 function _cfg(string $key, string $fallback): string
 {
-    if (!function_exists('get_setting') && file_exists(__DIR__ . '/db.php')) {
-        require_once __DIR__ . '/db.php';
+    if (!function_exists('get_setting') && file_exists(dirname(__DIR__) . '/admin/helpers.php')) {
+        require_once dirname(__DIR__) . '/admin/helpers.php';
+        init_db();
     }
 
     if (function_exists('get_setting')) {
@@ -59,6 +60,7 @@ $site_config = [
     'availability' => _cfg('availability', 'Available for Freelance Projects'),
     'availability_status' => _cfg('availability_status', 'available'),
     'response_time' => _cfg('response_time', 'Usually responds within 24 hours'),
+    'verified' => _cfg('verified_status', '1'),
     // Hero section
     'hero_greeting' => _cfg('hero_greeting', "Hi, I'm"),
     'hero_name' => _cfg('hero_name', 'Rabeet Ahmed'),

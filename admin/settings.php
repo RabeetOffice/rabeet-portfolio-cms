@@ -32,6 +32,7 @@ function _seed_missing_settings(PDO $db): void {
         ['availability',        'Available for Freelance Projects',                       'Availability Label',                   'general', 'text'],
         ['availability_status', 'available',                                              'Status (available/busy/away/offline)', 'general', 'text'],
         ['response_time',       'Usually responds within 24 hours',                       'Response Time Text',                   'general', 'text'],
+        ['verified_status',     '1',                                                      'Show Verified Badge',                  'general', 'toggle'],
         // Social
         ['social_twitter',      'https://twitter.com/rabeetahmed',                        'Twitter/X URL',                        'social',  'url'],
         ['social_dribbble',     'https://dribbble.com/rabeetahmed',                       'Dribbble URL',                         'social',  'url'],
@@ -70,6 +71,7 @@ $key_icons = [
     'availability'        => 'fa-circle-check',
     'availability_status' => 'fa-circle-half-stroke',
     'response_time'       => 'fa-clock',
+    'verified_status'     => 'fa-certificate',
     'contact_email'       => 'fa-envelope',
     'contact_phone'       => 'fa-phone',
     'contact_location'    => 'fa-location-dot',

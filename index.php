@@ -73,10 +73,12 @@ require_once __DIR__ . '/includes/header.php';
                         <h1 class="profile-name animate-hero-name">
                             <?php echo e($site_config['name']); ?>
                         </h1>
+                        <?php if(!empty($site_config['verified'])): ?>
                         <span class="verified-badge">
                             <i class="fas fa-check-circle"></i>
                             Verified
                         </span>
+                        <?php endif; ?>
                     </div>
                     <h2 class="profile-title animate-hero-title"><?php echo e($site_config['hero_role1']); ?> &amp; <?php echo e($site_config['hero_role2']); ?></h2>
                     <p class="profile-tagline animate-hero-tagline">
