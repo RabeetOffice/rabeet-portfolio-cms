@@ -226,7 +226,7 @@ function render_post_form(?array $p): void {
 </div></div></div>
 
 <!-- TinyMCE CDN -->
-<script src="https://cdn.tiny.cloud/1/yy0ab4ifig3jmu2kgknoz87rurs7fsfpbe8o2znafmknxqgn/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
 tinymce.init({
   selector: '#post_content',
